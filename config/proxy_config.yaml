@@ -1,0 +1,186 @@
+proxy:
+  proxy_id: proxy_v01_8_7
+  instance_name: product_proxy_gateway_v01_8_7
+  environment: dev
+websocket:
+  host: 0.0.0.0
+  port: 8765
+  max_frame_bytes: 1048576
+  heartbeat_seconds: 30
+  outbound_drain_interval_seconds: 0.02
+  outbound_queue_max_messages: 10000
+  max_subscription_interests: 256
+  client_send_timeout_seconds: 2.0
+  session_id_prefix: ws
+mqtt:
+  broker_profile: emqx
+  transport: tcp
+  host: 127.0.0.1
+  port: 1883
+  secure_port: 8883
+  client_id: proxy_v01_8_7
+  protocol_version: mqttv5
+  transport_security: plain
+  username: ${PROXY_MQTT_USERNAME:-}
+  password: ${PROXY_MQTT_PASSWORD:-}
+  keepalive: 60
+  max_payload_bytes: 1048576
+  subscribe_qos: 1
+  subscribe_topic_filters:
+  - worker/+/event/+
+  - worker/+/reply/+
+  - worker/+/presence
+  - worker/+/snapshot/+
+  dlq:
+    enabled: true
+    max_entries_memory: 1000
+  tls:
+    enabled: false
+    verify_server_certificate: true
+    check_hostname: true
+    allow_insecure: false
+    ca_cert_file: certs/brokers/emqx-root-ca.pem
+    ca_file: certs/brokers/emqx-root-ca.pem
+    client_cert_file: ${PROXY_MQTT_CLIENT_CERT_FILE:-}
+    client_key_file: ${PROXY_MQTT_CLIENT_KEY_FILE:-}
+    client_key_password: ${PROXY_MQTT_CLIENT_KEY_PASSWORD:-}
+    tls_version: tls_client
+    ciphers: null
+    broker_certificate_import:
+      enabled: false
+      source_path: ${PROXY_MQTT_BROKER_CA_SOURCE:-}
+      fetch_from_server: false
+      import_dir: certs/brokers
+      alias: emqx-root-ca
+      server_name: ${PROXY_MQTT_TLS_SERVER_NAME:-}
+  publish:
+    wait_for_ack: true
+    wait_for_ack_qos_min: 1
+    ack_timeout_seconds: 2.0
+postgres:
+  enabled: true
+  host: 127.0.0.1
+  port: 5432
+  database: proxy_gateway
+  user: proxy_gateway
+  password: ${PROXY_POSTGRES_PASSWORD:-proxy_gateway_dev_password}
+  sslmode: disable
+identity:
+  mode: postgres_credentials_primary_ldap_optional
+  token_recheck_seconds: 60
+  sessions:
+    create_session_after_password_login: true
+    ttl_seconds: 28800
+  local_dev:
+    enabled: true
+    production_allowed: false
+  providers:
+    postgres:
+      enabled: true
+      provider_id: postgres_local
+      allow_password_login: true
+      credential_storage: password_hash_only
+      password_hash_algorithm: pbkdf2-sha256-v1
+      primary_provider: true
+    ldap:
+      enabled: false
+      provider_id: openldap_default
+      server_uri: ldap://127.0.0.1:389
+      use_ssl: false
+      start_tls: true
+      bind_dn: ${PROXY_LDAP_BIND_DN:-}
+      bind_password: ${PROXY_LDAP_BIND_PASSWORD:-}
+      user_base_dn: ou=people,dc=example,dc=org
+      user_filter_template: (&(objectClass=inetOrgPerson)(uid={username}))
+      default_roles:
+      - operator
+      attributes:
+        username: uid
+        display_name: cn
+        email: mail
+        groups: memberOf
+      group_role_map:
+        cn=proxy-admins,ou=groups,dc=example,dc=org:
+        - admin
+        - service
+        cn=proxy-engineers,ou=groups,dc=example,dc=org:
+        - engineer
+        - operator
+  dev_clients:
+    engineering_client:
+      token: dev-engineering-token-change-me
+      subject_kind: user
+      subject_ref: user_engineering
+      tenant_ref: default
+      roles:
+      - engineer
+      - operator
+    admin_client:
+      token: dev-admin-token-change-me
+      subject_kind: user
+      subject_ref: user_admin
+      tenant_ref: default
+      roles:
+      - admin
+      - service
+registry:
+  unknown_worker_mode: only_known
+  known_worker_ids:
+  - worker_fn_01
+  persistence_enabled: true
+  maintenance_interval_seconds: 1.0
+  heartbeat_interval_seconds: 30.0
+  worker_stale_after_seconds: 180
+  stale_sweep_enabled: true
+routing:
+  default_subscription_mode: semantic
+  raw_topic_roles:
+  - admin
+  - service
+  auto_deliver_replies: true
+  auto_close_pending_replies: true
+  pending_request_ttl_seconds: 120
+  snapshot_delivery:
+    mode: mqtt
+    max_mqtt_payload_bytes: 1048576
+    large_snapshot_mode: mqtt_chunked
+delivery_policy:
+  command:
+    app_priority: 3
+    mqtt_qos: 2
+    retain: false
+  event:
+    app_priority: 2
+    mqtt_qos: 1
+    retain: false
+  event_critical:
+    app_priority: 3
+    mqtt_qos: 2
+    retain: false
+  reply:
+    app_priority: 2
+    mqtt_qos: 1
+    retain: false
+  presence:
+    app_priority: 1
+    mqtt_qos: 1
+    retain: true
+  snapshot:
+    app_priority: 2
+    mqtt_qos: 1
+    retain: false
+ha:
+  planned: true
+  enabled: false
+  future_modes:
+  - haproxy_frontend
+  - multi_proxy_stateless
+  - shared_postgres_store
+logging:
+  level: INFO
+audit:
+  memory_enabled: true
+  postgres_enabled: true
+  max_memory_entries: 5000
+maintenance:
+  interval_seconds: 1.0

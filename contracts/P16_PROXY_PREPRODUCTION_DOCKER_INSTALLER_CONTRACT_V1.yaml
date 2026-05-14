@@ -1,0 +1,41 @@
+contract:
+  contract_id: P16
+  name: PROXY_PREPRODUCTION_DOCKER_INSTALLER_CONTRACT_V1
+  introduced_in: v01.6
+  status: active
+  purpose: >
+    Defines the v01.7 pre-production Docker deployment baseline for MQTT broker,
+    PostgreSQL, Proxy Gateway, Docker Dummy Worker, and Docker Test Client.
+  topology:
+    client_test: 192.168.0.3
+    worker_test: 192.168.0.80
+    proxy: 192.168.0.26
+    mqtt: 192.168.0.31
+    postgres: 192.168.0.118
+  mandatory_installer_scripts:
+    - installers/install_mqtt_server.sh
+    - installers/install_postgres_server.sh
+    - installers/install_proxy_server.sh
+    - installers/install_worker_test_system.sh
+    - installers/install_client_test_system.sh
+  docker_directories:
+    - docker/mqtt
+    - docker/postgres
+    - docker/proxy
+    - docker/worker
+    - docker/client
+  security_rules:
+    - master password file is allowed for pre-production testing only
+    - production deployment must replace all default passwords
+    - PostgreSQL keeps credentials, ACL, sessions, registry and audit
+    - LDAP remains optional and disabled by default
+    - Dummy Worker and Test Client must not be used as production components
+  default_preproduction_credentials:
+    username: admin
+    password: test-prodiction
+  acceptance_criteria:
+    - each installer supports --dry-run
+    - each installer can load config/preproduction_master_passwords.env
+    - missing credentials are requested interactively when possible
+    - client test can execute hello, subscribe, command and receive reply/event
+    - worker test publishes presence and runtime events and answers commands

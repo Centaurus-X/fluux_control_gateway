@@ -1,0 +1,23 @@
+# Future HA template. Not active in v01.
+# Goal: WebSocket clients can connect through HAProxy to multiple proxy instances later.
+
+global
+    log stdout format raw local0
+    maxconn 4096
+
+defaults
+    log global
+    mode http
+    option httplog
+    timeout connect 5s
+    timeout client 60s
+    timeout server 60s
+
+frontend ws_frontend
+    bind *:8765
+    default_backend proxy_gateway_ws
+
+backend proxy_gateway_ws
+    option httpchk GET /health
+    server proxy_01 proxy_01:8765 check
+    server proxy_02 proxy_02:8765 check

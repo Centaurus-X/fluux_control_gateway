@@ -1,0 +1,23 @@
+contract:
+  contract_id: P01
+  name: PROXY_GATEWAY_INSTANCE_CONTRACT_V1
+  version: 1
+  role: Defines the standalone MQTT/WebSocket Proxy Gateway instance.
+  rules:
+    - The proxy is an independent product instance.
+    - The proxy is not a master.
+    - The proxy is not a worker runtime.
+    - The proxy must communicate with workers only through the MQTT broker.
+    - The proxy may hold volatile session state.
+    - The proxy must not hold canonical runtime configuration truth.
+    - The proxy must expose a stable proxy_id.
+  owns:
+    - websocket_sessions
+    - edge_acl_enforcement
+    - routing_cache
+    - pending_requests
+  does_not_own:
+    - worker_hot_state
+    - runtime_config_activation
+    - canonical_worker_assignments
+    - master_decisions

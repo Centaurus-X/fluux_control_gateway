@@ -1,0 +1,22 @@
+dn: ou=people,dc=example,dc=org
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=example,dc=org
+objectClass: organizationalUnit
+ou: groups
+
+dn: cn=proxy-admins,ou=groups,dc=example,dc=org
+objectClass: groupOfNames
+cn: proxy-admins
+member: uid=admin,ou=people,dc=example,dc=org
+
+dn: cn=proxy-engineers,ou=groups,dc=example,dc=org
+objectClass: groupOfNames
+cn: proxy-engineers
+member: uid=engineer,ou=people,dc=example,dc=org
+
+dn: cn=proxy-operators,ou=groups,dc=example,dc=org
+objectClass: groupOfNames
+cn: proxy-operators
+member: uid=operator,ou=people,dc=example,dc=org

@@ -1,0 +1,9 @@
+broker_profile:
+  profile_id: emqx_dev
+  broker_family: emqx
+  mqtt_port: 1883
+  dashboard_port: 18083
+  websocket_port: 8083
+  notes:
+    - Default reference broker for local v01 development.
+    - Authentication and broker ACL are intentionally not finalized in v01.

@@ -1,0 +1,76 @@
+contract_registry:
+  registry_id: proxy_contract_registry_v01_8_7
+  product: product_proxy_gateway_v01_8_7
+  version: 0.1.8.7
+  contracts:
+    P01:
+      title: Proxy Gateway Instance Contract
+      path: contracts/P01_PROXY_GATEWAY_INSTANCE_CONTRACT_V1.yaml
+      status: active
+    P02:
+      title: Proxy Identity ACL Contract
+      path: contracts/P02_PROXY_IDENTITY_ACL_CONTRACT_V1.yaml
+      status: active
+    P03:
+      title: Proxy Topic Routing Contract
+      path: contracts/P03_PROXY_TOPIC_ROUTING_CONTRACT_V1.yaml
+      status: active
+    P04:
+      title: Proxy Generic Registry Contract
+      path: contracts/P04_PROXY_REGISTRY_CONTRACT_V1.yaml
+      status: active
+    P05:
+      title: Proxy PostgreSQL Store Contract
+      path: contracts/P05_PROXY_POSTGRES_STORE_CONTRACT_V1.yaml
+      status: active
+    P06:
+      title: Proxy v31 Worker Integration Contract
+      path: contracts/P06_PROXY_V31_WORKER_INTEGRATION_CONTRACT_V1.yaml
+      status: active
+    P07:
+      title: Proxy WebSocket Frame Contract
+      path: contracts/P07_PROXY_WEBSOCKET_FRAME_CONTRACT_V1.yaml
+      status: active
+    P08:
+      title: Proxy MQTT Envelope Contract
+      path: contracts/P08_PROXY_MQTT_ENVELOPE_CONTRACT_V1.yaml
+      status: active
+    P09:
+      title: Proxy LDAP Identity Provider Contract
+      path: contracts/P09_PROXY_LDAP_IDENTITY_PROVIDER_CONTRACT_V1.yaml
+      status: active
+    P10:
+      title: Proxy PostgreSQL Credentials Contract
+      path: contracts/P10_PROXY_POSTGRES_CREDENTIALS_CONTRACT_V1.yaml
+      status: active
+    P11:
+      title: Proxy MQTTS TLS Certificate Contract
+      path: contracts/P11_PROXY_MQTTS_TLS_CERTIFICATE_CONTRACT_V1.yaml
+      status: active
+    P12:
+      title: Proxy v31 Worker Patch Guide Contract
+      path: contracts/P12_PROXY_V31_WORKER_PATCH_GUIDE_CONTRACT_V1.yaml
+      status: active
+    P13:
+      title: Proxy MVP Runtime Contract
+      path: contracts/P13_PROXY_MVP_RUNTIME_CONTRACT_V1.yaml
+      status: active
+    P14:
+      title: Proxy Runtime Completion Contract
+      path: contracts/P14_PROXY_RUNTIME_COMPLETION_CONTRACT_V1.yaml
+      status: active
+    P15:
+      title: Proxy Docker Live Test Contract
+      path: contracts/P15_PROXY_DOCKER_LIVE_TEST_CONTRACT_V1.yaml
+      status: active
+      introduced_in: v01.5
+    P16:
+      title: Proxy Preproduction Docker Installer Contract
+      path: contracts/P16_PROXY_PREPRODUCTION_DOCKER_INSTALLER_CONTRACT_V1.yaml
+      status: active
+      introduced_in: v01.6
+    P17:
+      title: Proxy Preproduction MQTTS Hardening Contract
+      path: contracts/P17_PROXY_PREPRODUCTION_MQTTS_HARDENING_CONTRACT_V1.yaml
+      status: active
+      introduced_in: v01.7

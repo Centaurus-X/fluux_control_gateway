@@ -1,0 +1,41 @@
+contract:
+  contract_id: P08
+  name: PROXY_MQTT_ENVELOPE_CONTRACT_V1
+  version: 1
+  role: Defines JSON payload envelope used for MQTT messages.
+
+  envelope_version: proxy-envelope-v1
+  transport_metadata_policy: payload_envelope_preferred
+
+  required_fields:
+    - envelope_version
+    - envelope_id
+    - kind
+    - domain
+    - created_at
+    - source
+    - payload
+    - delivery
+
+  mqtt_qos_values:
+    - 0
+    - 1
+    - 2
+
+  delivery_policy:
+    command:
+      app_priority: 3
+      mqtt_qos: 2
+    event:
+      app_priority: 2
+      mqtt_qos: 1
+    event_critical:
+      app_priority: 3
+      mqtt_qos: 2
+    reply:
+      app_priority: 2
+      mqtt_qos: 1
+    presence:
+      app_priority: 1
+      mqtt_qos: 1
+      retain: true

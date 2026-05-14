@@ -1,0 +1,27 @@
+services:
+  worker-test:
+    build:
+      context: ../..
+      dockerfile: docker/worker/Dockerfile
+    image: ${TEST_WORKER_IMAGE:-product-proxy-dummy-worker:v01.8.7}
+    container_name: ${TEST_WORKER_CONTAINER_NAME:-product-proxy-dummy-worker-fn01}
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Berlin}
+    command:
+      - python
+      - scripts/dummy_worker.py
+      - --worker-id
+      - ${TEST_WORKER_ID:-worker_fn_01}
+      - --mqtt-host
+      - ${TEST_WORKER_MQTT_HOST:-192.168.0.31}
+      - --mqtt-port
+      - ${TEST_WORKER_MQTT_PORT:-1883}
+      - --event-interval
+      - ${TEST_WORKER_EVENT_INTERVAL:-5}
+      - --runtime-version
+      - ${TEST_WORKER_RUNTIME_VERSION:-dummy-v01.8.7}
+      - --username
+      - ${WORKER_MQTT_USERNAME:-}
+      - --password
+      - ${WORKER_MQTT_PASSWORD:-}

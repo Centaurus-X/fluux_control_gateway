@@ -1,0 +1,24 @@
+contract_id: P17
+name: PROXY_PREPRODUCTION_MQTTS_HARDENING_CONTRACT_V1
+version: 1
+status: active
+introduced_in: v01.7
+scope:
+  - emqx_docker_hostname_and_healthcheck
+  - mqtts_certificate_permissions
+  - proxy_tls_cipher_normalization
+  - installer_mqtts_preflight
+  - preproduction_e2e_validation
+rules:
+  - id: P17-R01
+    text: EMQX Docker Compose must set a deterministic hostname and network alias that match the configured node name.
+  - id: P17-R02
+    text: Pre-production EMQX server.key must be readable by the EMQX container process. Production deployments should use Docker secrets or controlled UID/GID ownership.
+  - id: P17-R03
+    text: Empty TLS cipher values must be normalized so OpenSSL/Paho can use secure defaults.
+  - id: P17-R04
+    text: Proxy and Worker installers must verify the MQTTS endpoint before starting MQTTS-dependent containers.
+  - id: P17-R05
+    text: MQTTS E2E validation is successful only after hello_ack, subscribe_ack, command_ack and delivery are observed through the client test.
+  - id: P17-R06
+    text: Docker health warnings for EMQX must not be ignored, but a CLI node-ping failure is not equivalent to a failed MQTTS broker path when TLS and MQTT publish/subscribe tests pass.

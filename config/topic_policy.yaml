@@ -1,0 +1,14 @@
+topic_policy:
+  namespace_version: proxy-topic-v1
+  worker:
+    command: worker/{worker_id}/command/{domain}
+    event: worker/{worker_id}/event/{domain}
+    reply: worker/{worker_id}/reply/{client_id}
+    snapshot: worker/{worker_id}/snapshot/{domain}
+    presence: worker/{worker_id}/presence
+  proxy:
+    presence: proxy/{proxy_id}/presence
+  master_optional_future:
+    command: master/{master_id}/command/{domain}
+    event: master/{master_id}/event/{domain}
+    presence: master/{master_id}/presence

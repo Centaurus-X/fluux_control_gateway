@@ -1,0 +1,11 @@
+-- Run on pg01 / 192.168.0.118 as PostgreSQL superuser.
+-- Adjust values before execution.
+
+create user proxy_gateway_test with encrypted password 'CHANGE_THIS_PROXY_GATEWAY_TEST_PASSWORD';
+create database proxy_gateway_test owner proxy_gateway_test;
+grant all privileges on database proxy_gateway_test to proxy_gateway_test;
+
+\connect proxy_gateway_test
+
+create extension if not exists pgcrypto;
+grant create on schema public to proxy_gateway_test;

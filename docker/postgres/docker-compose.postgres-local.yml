@@ -1,0 +1,25 @@
+services:
+  postgres-proxy-gateway:
+    image: ${POSTGRES_IMAGE:-postgres:16}
+    container_name: ${POSTGRES_CONTAINER_NAME:-postgres-proxy-gateway-local}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-proxy_gateway_test}
+      POSTGRES_USER: ${POSTGRES_USER:-proxy_gateway_test}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-proxy_gateway_test_password_change_me}
+      TZ: ${TZ:-Europe/Berlin}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_proxy_gateway_data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  postgres_proxy_gateway_data:
+    name: ${POSTGRES_DATA_VOLUME:-postgres_proxy_gateway_test_data}

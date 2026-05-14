@@ -1,0 +1,9 @@
+identity:
+  providers:
+    postgres:
+      enabled: true
+      provider_id: postgres_local
+      allow_password_login: true
+      credential_storage: password_hash_only
+      password_hash_algorithm: pbkdf2-sha256-v1
+      primary_provider: true

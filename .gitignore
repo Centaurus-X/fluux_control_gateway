@@ -1,0 +1,47 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv*/
+venv*/
+*.egg-info/
+
+# Runtime logs and local state
+*.log
+*.log.*
+product_proxy/logs/
+logs/
+local_runtime/
+postgres_data/
+
+# Generated env/secrets
+.env
+*.env
+!*.env.example
+config/production_master_passwords.env
+config/preproduction_master_passwords.env
+docker/**/.env.*
+!docker/**/.env.*.example
+certs/brokers/*.pem
+certs/brokers/*.key
+config/certs/*.pem
+config/certs/*.key
+
+# Local output artifacts
+*_output.json
+*_ausgabe.json
+client_e2e*.log
+runtime_v34*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Local-only private development history
+_private/
+archive/*.zip

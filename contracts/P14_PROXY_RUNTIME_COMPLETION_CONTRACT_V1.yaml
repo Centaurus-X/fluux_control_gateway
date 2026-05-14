@@ -1,0 +1,58 @@
+contract:
+  id: P14_PROXY_RUNTIME_COMPLETION_CONTRACT_V1
+  title: Proxy Runtime Completion Contract
+  product: product_proxy_gateway_v01_4
+  version: 1
+  introduced_in: v01.4
+  status: active
+
+scope:
+  - automatic websocket outbound delivery loop
+  - strict known-worker enforcement before client-to-worker publish
+  - strict known-worker enforcement before snapshot publish
+  - pending request tracking for command and snapshot requests
+  - direct reply routing back to the requesting client
+  - websocket frame size and subscription interest limits
+  - bounded outbound websocket delivery queue
+
+rules:
+  proxy_role:
+    must_not_be_master: true
+    must_not_hold_runtime_truth: true
+    must_not_hold_worker_assignment_truth: true
+
+  runtime_startup:
+    websocket_server_task_required: true
+    outbound_delivery_loop_task_required: true
+    mqtt_shutdown_on_proxy_shutdown: true
+
+  worker_validation:
+    registry_mode_config_key: registry.unknown_worker_mode
+    default_mode: only_known
+    only_known_rejects_unknown_client_commands: true
+    only_known_rejects_unknown_snapshot_requests: true
+    allow_unknown_is_explicit_opt_in: true
+    learn_unknown_is_explicit_opt_in: true
+
+  reply_delivery:
+    config_key: routing.auto_deliver_replies
+    default_enabled: true
+    replies_must_still_pass_subscribe_acl: true
+    pending_reply_match_keys:
+      - request_id
+      - correlation_id
+      - worker_id
+      - client_id
+
+  queue_limits:
+    websocket_outbound_queue_is_bounded: true
+    mqtt_payload_limit_is_enforced_inbound: true
+    mqtt_payload_limit_is_enforced_outbound: true
+
+acceptance_criteria:
+  - Proxy starts both WebSocket server and outbound delivery loop.
+  - Client commands to unknown workers are rejected in only_known mode before MQTT publish.
+  - Snapshot requests to unknown workers are rejected in only_known mode before MQTT publish.
+  - Worker reply can be routed to the pending requesting client without explicit reply subscription.
+  - MQTT inbound events still use semantic subscription routing and ACL checks.
+  - All v01.4 tests pass without product code classes, decorators or lambda nodes.

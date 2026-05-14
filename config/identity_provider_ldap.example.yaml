@@ -1,0 +1,26 @@
+identity:
+  providers:
+    ldap:
+      enabled: false
+      provider_id: openldap_default
+      server_uri: ldap://ldap.example.org:389
+      use_ssl: false
+      start_tls: true
+      bind_dn: ${PROXY_LDAP_BIND_DN}
+      bind_password: ${PROXY_LDAP_BIND_PASSWORD}
+      user_base_dn: ou=people,dc=example,dc=org
+      user_filter_template: "(&(objectClass=inetOrgPerson)(uid={username}))"
+      default_roles:
+        - operator
+      attributes:
+        username: uid
+        display_name: cn
+        email: mail
+        groups: memberOf
+      group_role_map:
+        cn=proxy-admins,ou=groups,dc=example,dc=org:
+          - admin
+          - service
+        cn=proxy-engineers,ou=groups,dc=example,dc=org:
+          - engineer
+          - operator

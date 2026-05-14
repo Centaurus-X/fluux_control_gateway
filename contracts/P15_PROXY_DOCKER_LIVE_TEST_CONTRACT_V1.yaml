@@ -1,0 +1,64 @@
+contract:
+  contract_id: P15
+  name: PROXY_DOCKER_LIVE_TEST_CONTRACT_V1
+  product: product_proxy_gateway_v01_7
+  version: 1
+  introduced_in: v01.7
+  purpose: >
+    Defines the Docker-based live-test environment for MQTT/MQTTS broker,
+    PostgreSQL database access, proxy container runtime and dummy worker validation.
+
+scope:
+  includes:
+    - docker/mqtt EMQX reference deployment
+    - docker/mqtt HiveMQ alternative deployment template
+    - docker/postgres local fallback deployment template
+    - docker/proxy pn01 proxy deployment template
+    - MQTTS certificate generation and broker CA import workflow
+    - dummy worker validation against P06/P08 topic and envelope expectations
+  excludes:
+    - productive HA broker cluster
+    - productive HAProxy setup
+    - productive Master orchestration
+    - real v31 worker runtime patch execution
+
+network_reference:
+  proxy_pn01: 192.168.0.26
+  postgres_pg01: 192.168.0.118
+  mqtt_server: 192.168.0.31
+  worker_fn01: 192.168.0.80
+
+broker_policy:
+  default_reference_broker: EMQX
+  alternative_broker: HiveMQ Community Edition
+  existing_mosquitto_policy:
+    action: disable_service_not_remove_package
+    reason: allow rollback and keep mosquitto-clients usable for tests
+  persistent_runtime:
+    required: true
+    emqx_volumes:
+      - /opt/emqx/data
+      - /opt/emqx/log
+    hivemq_volumes:
+      - /opt/hivemq/data
+      - /opt/hivemq/log
+
+proxy_container_policy:
+  build_context: project_root
+  websocket_port: 8765
+  mqtt_plain_target: 192.168.0.31:1883
+  mqtts_target: 192.168.0.31:8883
+  postgres_target: 192.168.0.118:5432
+  config_mounts:
+    plain: docker/proxy/config/proxy_config.pn01.yaml
+    mqtts: docker/proxy/config/proxy_config.pn01.mqtts.yaml
+
+acceptance:
+  - EMQX or HiveMQ starts persistently on mqtt server.
+  - Plain MQTT publish/subscribe test succeeds on port 1883.
+  - PostgreSQL migration succeeds on proxy_gateway_test database.
+  - Proxy container starts and passes check-config.
+  - Proxy connects to broker and PostgreSQL.
+  - MQTTS connection succeeds with broker CA certificate.
+  - Dummy worker publishes presence and handles command/reply path.
+  - WebSocket test client receives at least one MQTT delivery frame.

@@ -1,0 +1,58 @@
+contract:
+  contract_id: P07
+  name: PROXY_WEBSOCKET_FRAME_CONTRACT_V1
+  version: 1
+  role: Defines WebSocket client frames accepted by the proxy.
+
+  first_frame:
+    type: hello
+    required: true
+
+  auth_methods:
+    - postgres_password
+    - session_token
+    - ldap_password
+    - dev_token
+
+  client_frames:
+    hello:
+      required_fields:
+        - type
+        - client_id
+        - auth
+    ping:
+      required_fields:
+        - type
+    subscribe:
+      required_fields:
+        - type
+        - interests
+    unsubscribe:
+      required_fields:
+        - type
+    command:
+      required_fields:
+        - type
+        - command
+    snapshot:
+      required_fields:
+        - type
+        - worker_id
+    registry_query:
+      required_roles:
+        - admin
+        - service
+    logout:
+      required_fields:
+        - type
+
+  server_frames:
+    - ack
+    - error
+    - pong
+    - mqtt_event
+
+  normal_client_subscription_mode: semantic
+  raw_topic_subscription_roles:
+    - admin
+    - service

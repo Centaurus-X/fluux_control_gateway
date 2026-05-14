@@ -1,0 +1,32 @@
+contract:
+  contract_id: P09
+  name: PROXY_LDAP_IDENTITY_PROVIDER_CONTRACT_V1
+  version: 1
+  role: Defines optional LDAP/OpenLDAP provider integration.
+
+  enabled_by_default: false
+  provider_kind: ldap
+  canonical_credential_provider: false
+  canonical_acl_store: postgres
+
+  ldap_owns:
+    - credential_check
+    - directory_attributes
+    - optional_groups
+
+  postgres_owns:
+    - user_linkage
+    - roles
+    - acl
+    - sessions
+    - registry
+    - audit
+
+  security:
+    plain_password_storage_allowed: false
+    production_requires_starttls_or_ldaps: true
+    ldap_password_logging_allowed: false
+
+  group_mapping:
+    ldap_groups_to_proxy_roles: true
+    ldap_groups_to_direct_acl_rules: false

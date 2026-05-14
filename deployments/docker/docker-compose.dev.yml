@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: proxy_gateway_postgres
+    environment:
+      POSTGRES_USER: proxy_gateway
+      POSTGRES_PASSWORD: proxy_gateway_dev_password
+      POSTGRES_DB: proxy_gateway
+    ports:
+      - "5432:5432"
+    volumes:
+      - proxy_gateway_postgres_data:/var/lib/postgresql/data
+      - ../../db/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U proxy_gateway -d proxy_gateway"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  emqx:
+    image: emqx/emqx:6.0.0
+    container_name: proxy_gateway_emqx
+    ports:
+      - "1883:1883"
+      - "8083:8083"
+      - "18083:18083"
+    healthcheck:
+      test: ["CMD-SHELL", "emqx ctl status"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  hivemq:
+    image: hivemq/hivemq-ce:latest
+    container_name: proxy_gateway_hivemq
+    profiles:
+      - hivemq
+    ports:
+      - "1884:1883"
+      - "8084:8080"
+
+volumes:
+  proxy_gateway_postgres_data:

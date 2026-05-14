@@ -1,0 +1,17 @@
+[project]
+name = "fluux-proxy-gateway"
+version = "0.1.8.7"
+description = "Standalone MQTT/WebSocket Proxy Gateway with Docker pre-production test deployment, PostgreSQL credentials, optional LDAP, MQTTS and dummy client/worker systems"
+requires-python = ">=3.11"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+pythonpath = "product_proxy/src ."
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = []

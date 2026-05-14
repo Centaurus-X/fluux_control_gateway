@@ -1,0 +1,8 @@
+flowchart LR
+    Client[WebSocket Client] -->|hello / subscribe / command| Proxy[Product Proxy Gateway]
+    Proxy -->|auth / sessions / audit / registry| PG[(PostgreSQL)]
+    Proxy -->|MQTTS commands| EMQX[EMQX Broker]
+    EMQX -->|worker command topic| Worker[Runtime Worker or Dummy Worker]
+    Worker -->|presence / events / replies / snapshots| EMQX
+    EMQX -->|MQTT delivery| Proxy
+    Proxy -->|delivery frames| Client

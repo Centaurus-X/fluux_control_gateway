@@ -1,0 +1,23 @@
+contract:
+  contract_id: P04
+  name: PROXY_GENERIC_REGISTRY_CONTRACT_V1
+  version: 1
+  role: Defines generic reusable registries for clients, workers, proxies, and future masters.
+  registry_entities:
+    - client
+    - worker
+    - proxy
+    - master
+    - service
+  worker_registry:
+    default_unknown_worker_mode: only_known
+    supported_modes:
+      - only_known
+      - allow_unknown
+      - learn_unknown
+  state_ownership:
+    volatile_proxy_registry_cache: allowed
+    canonical_registry_store: postgresql
+  future_master_compatibility:
+    - Master registry can reuse the same entity model.
+    - Proxy may cache master presence later without becoming master.

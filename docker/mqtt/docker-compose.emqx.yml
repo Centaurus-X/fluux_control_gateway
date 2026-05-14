@@ -1,0 +1,43 @@
+services:
+  emqx:
+    image: ${EMQX_IMAGE:-emqx/emqx:6.0.0}
+    container_name: ${EMQX_CONTAINER_NAME:-emqx-mqtt01}
+    hostname: ${EMQX_HOSTNAME:-mqtt01}
+    # default resolved hostname: mqtt01
+    restart: unless-stopped
+    environment:
+      EMQX_NODE__NAME: ${EMQX_NODE_NAME:-emqx@mqtt01}
+      EMQX_HOST: ${EMQX_HOST:-mqtt01}
+      EMQX_NODE__COOKIE: ${EMQX_NODE_COOKIE:-proxy-gateway-emqx-cookie-change-me}
+      EMQX_DASHBOARD__DEFAULT_USERNAME: ${EMQX_DASHBOARD_USERNAME:-admin}
+      EMQX_DASHBOARD__DEFAULT_PASSWORD: ${EMQX_DASHBOARD_PASSWORD:-public-change-me}
+      TZ: ${TZ:-Europe/Berlin}
+    ports:
+      - "${EMQX_MQTT_PORT:-1883}:1883"
+      - "${EMQX_MQTTS_PORT:-8883}:8883"
+      - "${EMQX_DASHBOARD_PORT:-18083}:18083"
+      - "${EMQX_WS_PORT:-8083}:8083"
+      - "${EMQX_WSS_PORT:-8084}:8084"
+    networks:
+      default:
+        aliases:
+          - mqtt01
+    volumes:
+      - ./emqx/emqx.conf:/opt/emqx/etc/emqx.conf:ro
+      - ./emqx/healthcheck.sh:/opt/emqx/etc/healthcheck.sh:ro
+      - ./emqx/certs:/opt/emqx/etc/certs:ro
+      - emqx_data:/opt/emqx/data
+      - emqx_log:/opt/emqx/log
+    healthcheck:
+      # Fallback checks http://127.0.0.1:18083/status inside healthcheck.sh.
+      test: ["CMD-SHELL", "/bin/sh /opt/emqx/etc/healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+volumes:
+  emqx_data:
+    name: ${EMQX_DATA_VOLUME:-emqx_mqtt01_data}
+  emqx_log:
+    name: ${EMQX_LOG_VOLUME:-emqx_mqtt01_log}

@@ -1,0 +1,8 @@
+broker_profile:
+  profile_id: hivemq_dev
+  broker_family: hivemq
+  mqtt_port: 1883
+  control_center_port: 8080
+  notes:
+    - Alternative reference broker for local v01 development.
+    - Use only one broker profile at a time in local Docker setups.

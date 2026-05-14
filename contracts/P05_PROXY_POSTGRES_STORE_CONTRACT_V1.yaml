@@ -1,0 +1,38 @@
+contract:
+  contract_id: P05
+  name: PROXY_POSTGRES_STORE_CONTRACT_V1
+  version: 2
+  role: Defines PostgreSQL as durable store for proxy identity, credentials, ACL, registry, and audit.
+
+  schemas:
+    - proxy_gateway
+
+  owns:
+    - identity_providers
+    - external_identities
+    - users
+    - roles
+    - user_roles
+    - sessions
+    - clients
+    - workers
+    - proxies
+    - masters_optional_future
+    - acl_rules
+    - audit_log
+
+  credential_storage:
+    enabled: true
+    table: proxy_gateway.users
+    column: password_hash
+    storage_rule: password_hash_only
+    plain_password_storage_allowed: false
+
+  does_not_store:
+    - high_frequency_process_values
+    - worker_hot_state
+    - every_event_payload
+    - websocket_frame_log
+    - plaintext_passwords
+
+  docker_template_required: true

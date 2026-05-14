@@ -1,0 +1,29 @@
+services:
+  hivemq:
+    image: ${HIVEMQ_IMAGE:-hivemq/hivemq-ce:latest}
+    container_name: ${HIVEMQ_CONTAINER_NAME:-hivemq-mqtt01}
+    restart: unless-stopped
+    environment:
+      HIVEMQ_LOG_LEVEL: ${HIVEMQ_LOG_LEVEL:-INFO}
+      TZ: ${TZ:-Europe/Berlin}
+    ports:
+      - "${HIVEMQ_MQTT_PORT:-1883}:1883"
+      - "${HIVEMQ_MQTTS_PORT:-8883}:8883"
+      - "${HIVEMQ_DASHBOARD_PORT:-18080}:8080"
+    volumes:
+      - ./hivemq/config/config.xml:/opt/hivemq/conf/config.xml:ro
+      - ./hivemq/certs:/opt/hivemq/certs:ro
+      - hivemq_data:/opt/hivemq/data
+      - hivemq_log:/opt/hivemq/log
+    healthcheck:
+      test: ["CMD-SHELL", "test -d /opt/hivemq/data"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  hivemq_data:
+    name: ${HIVEMQ_DATA_VOLUME:-hivemq_mqtt01_data}
+  hivemq_log:
+    name: ${HIVEMQ_LOG_VOLUME:-hivemq_mqtt01_log}

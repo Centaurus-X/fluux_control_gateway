@@ -1,0 +1,56 @@
+contract:
+  contract_id: P11
+  name: PROXY_MQTTS_TLS_CERTIFICATE_CONTRACT_V1
+  version: 1
+  status: active
+  product: product_proxy_gateway_v01_4
+  introduced_in: v01.4
+  scope:
+    - MQTT client TLS/MQTTS configuration
+    - Broker server/CA certificate import
+    - optional client certificate authentication
+    - EMQX/HiveMQ secure broker profiles
+
+principles:
+  - Plain MQTT over TCP is allowed only for development or explicitly trusted internal networks.
+  - MQTTS over TLS is supported and production-preferred.
+  - Broker certificates are validated by default.
+  - allow_insecure is diagnostic-only and must not be used in production.
+  - Imported broker certificates are stored below certs/brokers by default.
+  - Private client keys must never be committed into the repository.
+
+mqtt_tls_config:
+  location: config/proxy_config.yaml#mqtt.tls
+  defaults:
+    enabled: false
+    tls_port_when_enabled: 8883
+    verify_server_certificate: true
+    check_hostname: true
+    allow_insecure: false
+    tls_version: tls_client
+  supported_material:
+    ca_cert_file: PEM CA or self-signed broker certificate path
+    client_cert_file: optional PEM client certificate path
+    client_key_file: optional PEM private key path
+    client_key_password: optional private key password through environment variable
+
+broker_cert_import:
+  command_examples:
+    from_file:
+      - python scripts/import_broker_certificate.py --source-file /path/to/root-ca.pem --out certs/brokers/emqx-root-ca.pem
+    from_broker:
+      - python scripts/import_broker_certificate.py --host 127.0.0.1 --port 8883 --server-name localhost --out certs/brokers/emqx-root-ca.pem
+
+runtime_rules:
+  - If mqtt.tls.enabled is false and mqtt.transport_security is plain, no TLS material is loaded.
+  - If mqtt.tls.enabled is true or mqtt.transport_security is mqtts/tls/ssl, the proxy configures Paho TLS.
+  - If verify_server_certificate is true and allow_insecure is false, ca_cert_file must exist.
+  - If client_cert_file is configured, client_key_file must also be configured.
+  - If client_key_file is configured, client_cert_file must also be configured.
+
+acceptance_criteria:
+  - MQTT client can be configured for TCP port 1883.
+  - MQTT client can be configured for TLS port 8883.
+  - Broker certificate import writes a PEM file usable as mqtt.tls.ca_cert_file.
+  - TLS configuration is testable without opening a network connection.
+  - EMQX and HiveMQ MQTTS profiles exist.

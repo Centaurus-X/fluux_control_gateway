@@ -1,0 +1,11 @@
+broker_profile: emqx_mqtts
+host: 127.0.0.1
+port: 8883
+protocol_version: mqttv5
+transport_security: mqtts
+tls:
+  enabled: true
+  verify_server_certificate: true
+  check_hostname: true
+  allow_insecure: false
+  ca_cert_file: config/certs/brokers/emqx-root-ca.pem

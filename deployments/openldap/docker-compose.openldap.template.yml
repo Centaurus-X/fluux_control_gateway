@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  openldap:
+    image: ${OPENLDAP_IMAGE:-bitnami/openldap:latest}
+    container_name: proxy_gateway_openldap_dev
+    environment:
+      LDAP_ROOT: ${LDAP_ROOT:-dc=example,dc=org}
+      LDAP_ADMIN_USERNAME: ${LDAP_ADMIN_USERNAME:-admin}
+      LDAP_ADMIN_PASSWORD: ${LDAP_ADMIN_PASSWORD:-change-me-admin}
+      LDAP_CUSTOM_LDIF_DIR: /ldifs
+    ports:
+      - "389:1389"
+      - "636:1636"
+    volumes:
+      - openldap_data:/bitnami/openldap
+      - ./ldif:/ldifs:ro
+    networks:
+      - proxy_gateway_dev
+
+volumes:
+  openldap_data:
+
+networks:
+  proxy_gateway_dev:
+    name: proxy_gateway_dev

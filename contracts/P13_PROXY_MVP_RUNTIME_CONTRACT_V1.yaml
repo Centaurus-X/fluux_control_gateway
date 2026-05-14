@@ -1,0 +1,67 @@
+contract:
+  contract_id: P13
+  name: PROXY_MVP_RUNTIME_CONTRACT_V1
+  version: 1
+  status: active
+  product: product_proxy_gateway_v01_4
+  introduced_in: v01.4
+  scope:
+    - v01.4 MVP runtime behavior
+    - WebSocket frame processing
+    - MQTT publish/subscribe bridge
+    - message size limits
+    - DLQ behavior
+    - non-HA operation with HA-ready boundaries
+
+runtime_boundaries:
+  proxy_is_not:
+    - master
+    - worker runtime truth
+    - config orchestrator
+    - process hot-state owner
+  proxy_is:
+    - websocket edge gateway
+    - mqtt client bridge
+    - edge ACL enforcement point
+    - event router to connected websocket clients
+    - non-canonical session and routing cache
+
+message_limits:
+  max_mqtt_payload_bytes: config/proxy_config.yaml#mqtt.max_payload_bytes
+  max_websocket_frame_bytes: config/proxy_config.yaml#websocket.max_frame_bytes
+
+runtime_queues:
+  outbound_websocket_queue:
+    source: MQTT inbound messages
+    consumer: drain_outbound_websocket_queue
+    status: active_in_memory
+
+frames:
+  client_to_proxy:
+    - hello
+    - ping
+    - subscribe
+    - unsubscribe
+    - command
+    - snapshot
+  proxy_to_client:
+    - ack
+    - error
+    - pong
+    - mqtt_event
+
+dlq:
+  enabled: config/proxy_config.yaml#mqtt.dlq.enabled
+  mode: in_memory
+  purpose:
+    - invalid MQTT JSON payload
+    - invalid envelope
+    - payload limit violation
+    - unknown worker rejection when configured as only_known
+
+ha_preparation:
+  - Proxy remains non-canonical.
+  - Client sessions are reconstructable.
+  - PostgreSQL stores durable identity, ACL, registry and audit data.
+  - MQTT broker remains the transport authority.
+  - HAProxy may be added in front of multiple proxy instances later.

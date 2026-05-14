@@ -1,0 +1,23 @@
+contract:
+  contract_id: P03
+  name: PROXY_TOPIC_ROUTING_CONTRACT_V1
+  version: 1
+  role: Defines topic namespace and routing rules.
+  mqtt_payload_envelope_required: true
+  mqtt_v5_user_properties_required: false
+  topic_namespace:
+    worker_command: worker/{worker_id}/command/{domain}
+    worker_event: worker/{worker_id}/event/{domain}
+    worker_reply: worker/{worker_id}/reply/{client_id}
+    worker_snapshot: worker/{worker_id}/snapshot/{domain}
+    worker_presence: worker/{worker_id}/presence
+    proxy_presence: proxy/{proxy_id}/presence
+    optional_master_event: master/{master_id}/event/{domain}
+  routing:
+    default_client_subscription_mode: semantic
+    raw_topic_subscription_allowed_for_roles:
+      - admin
+      - service
+    events_are_facts: true
+    broadcast_allowed: true
+    efficient_interest_routing_preferred: true

@@ -1,0 +1,32 @@
+services:
+  proxy-gateway:
+    build:
+      context: ../..
+      dockerfile: docker/proxy/Dockerfile
+    image: ${PROXY_IMAGE:-product-proxy-gateway:v01.8.7}
+    container_name: ${PROXY_CONTAINER_NAME:-product-proxy-gateway-pn01}
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Berlin}
+      PROXY_POSTGRES_PASSWORD: ${PROXY_POSTGRES_PASSWORD:?PROXY_POSTGRES_PASSWORD muss gesetzt sein}
+      PROXY_POSTGRES_HOST: ${PROXY_POSTGRES_HOST:-192.168.0.118}
+      PROXY_POSTGRES_DB: ${PROXY_POSTGRES_DB:-proxy_gateway_test}
+      PROXY_POSTGRES_USER: ${PROXY_POSTGRES_USER:-proxy_gateway_test}
+      PROXY_MQTT_HOST: ${PROXY_MQTT_HOST:-192.168.0.31}
+      PROXY_MQTT_USERNAME: ${PROXY_MQTT_USERNAME:-}
+      PROXY_MQTT_PASSWORD: ${PROXY_MQTT_PASSWORD:-}
+      PROXY_MQTT_TLS_SERVER_NAME: ${PROXY_MQTT_TLS_SERVER_NAME:-192.168.0.31}
+      PROXY_LDAP_BIND_DN: ${PROXY_LDAP_BIND_DN:-}
+      PROXY_LDAP_BIND_PASSWORD: ${PROXY_LDAP_BIND_PASSWORD:-}
+    ports:
+      - "${PROXY_WEBSOCKET_PORT:-8765}:8765"
+    volumes:
+      - ./config/proxy_config.pn01.mqtts.yaml:/app/config/proxy_config.yaml:ro
+      - ../../certs/brokers:/app/certs/brokers:ro
+      - ../../docker/proxy/logs:/app/runtime/logs
+    healthcheck:
+      test: ["CMD", "python", "-m", "product_proxy_gateway.main", "--config", "config/proxy_config.yaml", "--check-config"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s

@@ -1,0 +1,11 @@
+# EMQX TLS listener template for Proxy Gateway v01.4
+listeners.ssl.default {
+  bind = "0.0.0.0:8883"
+  ssl_options {
+    cacertfile = "etc/certs/rootCAs.pem"
+    certfile = "etc/certs/server-cert.pem"
+    keyfile = "etc/certs/server-key.pem"
+    verify = verify_none
+    fail_if_no_peer_cert = false
+  }
+}

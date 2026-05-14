@@ -1,0 +1,1075 @@
+{
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "db4892a378329a5bc57496c7a5e6a622b9d1799f36c436855a9c76a00b6ea312",
+      "size": 553
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "bf2878f289ddd1019b12b67da587140c48d12b3dcaff8ab10ce5161bfcc588a9",
+      "size": 689
+    },
+    {
+      "path": "COMMERCIAL_LICENSE.md",
+      "sha256": "feaeb37631ccee2c4b2d29d673047b24958cd765bf58e33edb05e1d50b7c472b",
+      "size": 520
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "7ceb86b4ca25906a54cc6eb8e100bee62c4573eab96662307aa0602d8b86f03f",
+      "size": 531
+    },
+    {
+      "path": "PROJECT_MANIFEST_V01_8_7.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "PROXY_GATEWAY_RELEASE_MARKER.txt",
+      "sha256": "00776131895e966901618fb85a9c1313f84d6e8bdef212e04b2590e3d2d2105e",
+      "size": 36
+    },
+    {
+      "path": "README.md",
+      "sha256": "e8cd10b0a2eeabfdae8b15751de1cfbb310d1a38bcc4f35c7044940f0d48b458",
+      "size": 4358
+    },
+    {
+      "path": "archive/README.md",
+      "sha256": "d34e524add6d14ee802fefcc8e3b9dd47a044349266d5ab0a14c56a421f6988d",
+      "size": 292
+    },
+    {
+      "path": "certs/brokers/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "certs/brokers/README.md",
+      "sha256": "a2ec95db11fe612e2f498a48fc065a31d2d7e425e9112e45e2caae48617ce53b",
+      "size": 213
+    },
+    {
+      "path": "config/acl_policy.example.yaml",
+      "sha256": "3595d8b043d0672f7b21b3db5bb3572669878b9f245e1225f3d0f00502627b3a",
+      "size": 1234
+    },
+    {
+      "path": "config/broker_profiles/emqx.yaml",
+      "sha256": "28c126f8a1baeec553be618476beb912b94ac3adef66e2d80c41b9921f22ea1f",
+      "size": 269
+    },
+    {
+      "path": "config/broker_profiles/emqx_mqtts.yaml",
+      "sha256": "5a6f99f63e95c69337c0f5f426887dc398adf1f615b9886c53fc0af364e526bc",
+      "size": 261
+    },
+    {
+      "path": "config/broker_profiles/hivemq.yaml",
+      "sha256": "95666cbcceaf7397dadcfe98ec2eb7660fe52bce7800ae7500f0721bc4df28bd",
+      "size": 250
+    },
+    {
+      "path": "config/broker_profiles/hivemq_mqtts.yaml",
+      "sha256": "c1b9eeb7da4c230a4795c034a4e8aae4d2e21713899e3afd37c4c80a23392985",
+      "size": 265
+    },
+    {
+      "path": "config/certs/README.md",
+      "sha256": "d6e029852a4b421484e97c8f68805c02fe70dd2a9fab6add33fcc2c0b9c3efb6",
+      "size": 295
+    },
+    {
+      "path": "config/certs/brokers/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "config/certs/client/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "config/identity_provider_ldap.example.yaml",
+      "sha256": "c2ee54ae96c6d1cf4e551bb4bd52764e97872d0dcbe88009fe0617f4bbf33f1c",
+      "size": 751
+    },
+    {
+      "path": "config/identity_provider_postgres.example.yaml",
+      "sha256": "7c4141ab17bf78ba85f0864be90f1df77859ad3978266b960e23548bb0c706f2",
+      "size": 246
+    },
+    {
+      "path": "config/preproduction_master_passwords.env.example",
+      "sha256": "84cfe6ff656d90731454f94f412f454bf066bdb3449bcdf1f95fd969535a2cbb",
+      "size": 3221
+    },
+    {
+      "path": "config/production_master_passwords.env.example",
+      "sha256": "2bbce38f4a69f98cc44f31e94bf3f58668f1597442be904e0358cbf80c04d4c0",
+      "size": 3213
+    },
+    {
+      "path": "config/proxy_config.mqtts.example.yaml",
+      "sha256": "ec41061b586308b54489d20e43dcb3205c4265967e6c00b8326bbddf57bf479b",
+      "size": 3111
+    },
+    {
+      "path": "config/proxy_config.yaml",
+      "sha256": "9b84e292fadcdca57d665b941c1be1bc8d439ac13ac0bab11c8a2263e413753a",
+      "size": 4590
+    },
+    {
+      "path": "config/topic_policy.yaml",
+      "sha256": "7132c0c28dd7b1c3dda12b6c6f9058b054f2a0a912d582c3d08933f990750e86",
+      "size": 506
+    },
+    {
+      "path": "contracts/P01_PROXY_GATEWAY_INSTANCE_CONTRACT_V1.yaml",
+      "sha256": "35b4e4114d96219539ad03262e69fa72b3e878f84fdc302c0d93a9486b959ff9",
+      "size": 763
+    },
+    {
+      "path": "contracts/P02_PROXY_IDENTITY_ACL_CONTRACT_V1.yaml",
+      "sha256": "f4b3a8263325a863f81423fb9278a5a6e2575a426c26cf976457332a3481fd74",
+      "size": 1425
+    },
+    {
+      "path": "contracts/P03_PROXY_TOPIC_ROUTING_CONTRACT_V1.yaml",
+      "sha256": "3c5a61a80c3eff5769fd07ed7dfb8c798ae979051bc079331f0093bbe9abf783",
+      "size": 846
+    },
+    {
+      "path": "contracts/P04_PROXY_REGISTRY_CONTRACT_V1.yaml",
+      "sha256": "dfa9008d4c1814f19ccc90b52ec8bddd2aa1fea3772c33824f9a147912449ffc",
+      "size": 671
+    },
+    {
+      "path": "contracts/P05_PROXY_POSTGRES_STORE_CONTRACT_V1.yaml",
+      "sha256": "3ff5bea6bf29423e223b3b053f9d37b7d224710eafb7d8d8541897c55b328880",
+      "size": 805
+    },
+    {
+      "path": "contracts/P06_PROXY_V31_WORKER_INTEGRATION_CONTRACT_V1.yaml",
+      "sha256": "d3355905fca3d772337e9d4f51cf517953dfe9dab133f2c4989cc4ce690f797e",
+      "size": 1488
+    },
+    {
+      "path": "contracts/P07_PROXY_WEBSOCKET_FRAME_CONTRACT_V1.yaml",
+      "sha256": "0161b13e867e9c00186508680575e0d9fb83c955d7a3ed0daacda76ca60a8706",
+      "size": 1011
+    },
+    {
+      "path": "contracts/P08_PROXY_MQTT_ENVELOPE_CONTRACT_V1.yaml",
+      "sha256": "d529f924a5a2b1432813e03032da99c1e86e6902e3826202e1c346351839bf90",
+      "size": 735
+    },
+    {
+      "path": "contracts/P09_PROXY_LDAP_IDENTITY_PROVIDER_CONTRACT_V1.yaml",
+      "sha256": "1855b1a8590c2a2c128aba952ebcc0f5ff38147c8cbb6206566797c86eaa8ec3",
+      "size": 703
+    },
+    {
+      "path": "contracts/P10_PROXY_POSTGRES_CREDENTIALS_CONTRACT_V1.yaml",
+      "sha256": "214e1bbd0f38e62d578e4f726a286ccd4c3b55e18fc90a366e7949c433d1fe8d",
+      "size": 1041
+    },
+    {
+      "path": "contracts/P11_PROXY_MQTTS_TLS_CERTIFICATE_CONTRACT_V1.yaml",
+      "sha256": "8204d6b29f56251ab46748fd40fccb11fe632aa053fa9772c01701c62b8da6c1",
+      "size": 2450
+    },
+    {
+      "path": "contracts/P12_PROXY_V31_WORKER_PATCH_GUIDE_CONTRACT_V1.yaml",
+      "sha256": "774feabfa08c3d1f376cead2fb0738620d02d7ece16f5d8843b0ff39ad9da646",
+      "size": 2322
+    },
+    {
+      "path": "contracts/P13_PROXY_MVP_RUNTIME_CONTRACT_V1.yaml",
+      "sha256": "b6a56019831bbed574467aa3fdeb6e605a7a9a3456d7dc9588f8e03074b74a40",
+      "size": 1711
+    },
+    {
+      "path": "contracts/P14_PROXY_RUNTIME_COMPLETION_CONTRACT_V1.yaml",
+      "sha256": "b7c69f2673d944875e0b8a7b92b55df418b04e9798b4a9cc922845a61af11cce",
+      "size": 2135
+    },
+    {
+      "path": "contracts/P15_PROXY_DOCKER_LIVE_TEST_CONTRACT_V1.yaml",
+      "sha256": "bc5a8c54c7388e29bc651d813e85e8cfbcc3a191df5013cde85f39a7c103e53e",
+      "size": 2209
+    },
+    {
+      "path": "contracts/P16_PROXY_PREPRODUCTION_DOCKER_INSTALLER_CONTRACT_V1.yaml",
+      "sha256": "b1404307c9eea68e8ffa8fabdf02ae15c837debdb6f8281b0bcd505122fb86c1",
+      "size": 1610
+    },
+    {
+      "path": "contracts/P17_PROXY_PREPRODUCTION_MQTTS_HARDENING_CONTRACT_V1.yaml",
+      "sha256": "e03886fac96322dd415826c1276181990ca1eede9417fc535df6132a6f436aa3",
+      "size": 1230
+    },
+    {
+      "path": "contracts/contract_registry_proxy.yaml",
+      "sha256": "86fca7c98d7589d48acd6605e4fbda10fce49ae03d2c85b1eb2cfab1ec5905c4",
+      "size": 2689
+    },
+    {
+      "path": "db/postgres/docker-compose.postgres.yml",
+      "sha256": "6df8052eb42c14ca6fc3d67f339a54f86a158c060f3ef53d60bedd739e8895c8",
+      "size": 671
+    },
+    {
+      "path": "db/postgres/env.postgres.example",
+      "sha256": "a6cdd82619d9bec9b2eff617b1dcad6d89914b748af8da950ea2573fa2f72411",
+      "size": 111
+    },
+    {
+      "path": "db/postgres/init/001_proxy_gateway_schema.sql",
+      "sha256": "32bb3c91caae991870b39dfaecbced0fe37596babebf845e3989b9dc33d533e1",
+      "size": 9327
+    },
+    {
+      "path": "db/postgres/init/002_proxy_gateway_identity_and_credentials.sql",
+      "sha256": "3420113c24e4e3e10c22b8e352c192a756faa8866d0312c71dbaa61e2aa58a7b",
+      "size": 2944
+    },
+    {
+      "path": "db/postgres/init/003_proxy_gateway_runtime_registry_v01_8_7.sql",
+      "sha256": "f289d8fff4c57ae446540f61d51c110cc2791a76273bb7c77b94e3fa47b6c9d3",
+      "size": 1897
+    },
+    {
+      "path": "db/postgres/pg_hba.conf.template",
+      "sha256": "d936ed2eea42ca8909e3f9c585cd17f56050522a9a9fdbb968f3fe5d91b8e280",
+      "size": 417
+    },
+    {
+      "path": "db/postgres/postgresql.conf.template",
+      "sha256": "5b49b196306bb5a8611bcac7963b11ae447a4dc079a20fede03b1d7c98c821e2",
+      "size": 378
+    },
+    {
+      "path": "deployments/docker/docker-compose.dev.yml",
+      "sha256": "c9624a401037c7802b83d48ddb0c8f75c544c6b814399c8d317d6cf5996556a1",
+      "size": 1019
+    },
+    {
+      "path": "deployments/haproxy/haproxy.cfg.template",
+      "sha256": "9c148240f3cc8861bdcecb494b2409df6158bbd638565292e3999bc3eed4d2c1",
+      "size": 527
+    },
+    {
+      "path": "deployments/mqtt_broker/emqx.env.example",
+      "sha256": "a38d6bfb93a314742a6cc4505c931000a39d7dfd718c1aa0820677fca71f23d3",
+      "size": 56
+    },
+    {
+      "path": "deployments/mqtt_broker/emqx_tls_listener.conf.template",
+      "sha256": "11f480683713f0355bc939f57b23ceaa0b72dce0bc5542ce65305fa38f66e5f8",
+      "size": 306
+    },
+    {
+      "path": "deployments/mqtt_broker/hivemq.env.example",
+      "sha256": "211f9c7661d4e26f279b1f031d6c37c2788533efb61a8ffd6b17e3c39a1bc54b",
+      "size": 31
+    },
+    {
+      "path": "deployments/mqtt_broker/hivemq_tls_listener.xml.template",
+      "sha256": "fc2f4d35ad99e8be3789dfa49c618b4074a869a76e8fd39108044debe2310d4f",
+      "size": 557
+    },
+    {
+      "path": "deployments/openldap/docker-compose.openldap.template.yml",
+      "sha256": "e2382a3f148b4e7940e73f45946284908142aa67142bc00ccfd7542968b8bd53",
+      "size": 618
+    },
+    {
+      "path": "deployments/openldap/env.openldap.example",
+      "sha256": "ded16d56e92b09bdbb8623188c6b770a347bba02b8c39b8e34abb0397ad20068",
+      "size": 222
+    },
+    {
+      "path": "deployments/openldap/ldif/bootstrap.example.ldif",
+      "sha256": "c8aae63c19bce9871104053da4a41b19c9dc2ef7b06b5850eae04a75d28bda28",
+      "size": 583
+    },
+    {
+      "path": "docker/README.md",
+      "sha256": "50c2704b56cb211e4232183434ec5dfc125a4a56a07a1920258e0d92598cc377",
+      "size": 777
+    },
+    {
+      "path": "docker/client/.env.client-test.example",
+      "sha256": "4345a6357e34cdd419327cf84c9643e689c136db1255e8704bf00a2c5799d336",
+      "size": 543
+    },
+    {
+      "path": "docker/client/Dockerfile",
+      "sha256": "efc477e700da6705c6d843e79f388eba3c395f46e9a28c2ee5719568f9b1f123",
+      "size": 546
+    },
+    {
+      "path": "docker/client/README.md",
+      "sha256": "592efbe16b0b2d148f2fa125e4f433f0835cdc8ef7a7423782c73acf3ac41267",
+      "size": 503
+    },
+    {
+      "path": "docker/client/docker-compose.client-test.yml",
+      "sha256": "016bb007280bf249773c24f250b38bc946a3c7d36fe158e9ca95cad8f700cc83",
+      "size": 1139
+    },
+    {
+      "path": "docker/mqtt/.env.emqx.example",
+      "sha256": "379568675aad16d620b04b9bd108c03ee96c8f5058bd186ae182634aad187466",
+      "size": 515
+    },
+    {
+      "path": "docker/mqtt/.env.hivemq.example",
+      "sha256": "1e373697c7b0a2dbacfa13fa0d8d6ccd5a3e0d50b82665437b00bfbe19132753",
+      "size": 185
+    },
+    {
+      "path": "docker/mqtt/README.md",
+      "sha256": "cbed7c7e630f5f4d7c6361420945c90017811fa7a6f0802ff3ff0f250c80ad4c",
+      "size": 601
+    },
+    {
+      "path": "docker/mqtt/docker-compose.emqx.yml",
+      "sha256": "c66bd7b20d9b4ea5250cdda39d1eb4d8a75e37688a8a529715178445dc8db830",
+      "size": 1484
+    },
+    {
+      "path": "docker/mqtt/docker-compose.hivemq.yml",
+      "sha256": "7ffe1d8fbd5f034434a678831e22716282c5fed2a1708447566f0145856974bb",
+      "size": 886
+    },
+    {
+      "path": "docker/mqtt/emqx/certs/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "docker/mqtt/emqx/data/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "docker/mqtt/emqx/emqx.conf",
+      "sha256": "e71fe296f9c48864fcf015a4d2aa8e3810242f9fb051dbdb54a52b0814a30c2a",
+      "size": 1189
+    },
+    {
+      "path": "docker/mqtt/emqx/healthcheck.sh",
+      "sha256": "15099024d709e4e287a099006135c40f3138f33e4c5d1f02bbae688934a62bf5",
+      "size": 834
+    },
+    {
+      "path": "docker/mqtt/emqx/log/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "docker/mqtt/hivemq/certs/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "docker/mqtt/hivemq/config/config.xml",
+      "sha256": "acdbd5e55c46019262b6512b744cdb90726ec6f574a29ce6f92bc524675215d9",
+      "size": 739
+    },
+    {
+      "path": "docker/mqtt/hivemq/data/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "docker/mqtt/hivemq/log/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "docker/mqtt/scripts/disable-mosquitto-for-emqx.sh",
+      "sha256": "6e507ee566cdb9d61d15877a253e1412c56e20f3a46aab699d9e7aac48b40fdd",
+      "size": 629
+    },
+    {
+      "path": "docker/mqtt/scripts/generate-emqx-self-signed-certs.sh",
+      "sha256": "89da6a4c3ae895ec71e354a09a8b22773d60c1fd4e34c6d6fdd2af3f174884ed",
+      "size": 2068
+    },
+    {
+      "path": "docker/mqtt/scripts/test-mqtt-plain.sh",
+      "sha256": "fe926e579b4645fdd5546740486268a88d0a0b820699310dd8dd6a8a9874ada8",
+      "size": 469
+    },
+    {
+      "path": "docker/mqtt/scripts/test-mqtts.sh",
+      "sha256": "2ac4a7eea12676ec5e0d6575235016a4d8e86900f9b73cf67a133e488cebe101",
+      "size": 587
+    },
+    {
+      "path": "docker/postgres/.env.postgres-local.example",
+      "sha256": "3ba83d729ba68f3933ebc8b1782ad4d5ef322004043a9d2941b5b73dffeab091",
+      "size": 292
+    },
+    {
+      "path": "docker/postgres/README.md",
+      "sha256": "cc36aa9b0ee03141ba8753a6c4e62ce33d241d12e4faefbc0f51d8f3c37853d5",
+      "size": 554
+    },
+    {
+      "path": "docker/postgres/docker-compose.postgres-local.yml",
+      "sha256": "b593051a34ac20887b63e5f15e23fd992b9c146c39ec2605a70212e2d91f8c5d",
+      "size": 883
+    },
+    {
+      "path": "docker/postgres/init/001_proxy_gateway_schema.sql",
+      "sha256": "32bb3c91caae991870b39dfaecbced0fe37596babebf845e3989b9dc33d533e1",
+      "size": 9327
+    },
+    {
+      "path": "docker/postgres/init/002_proxy_gateway_identity_and_credentials.sql",
+      "sha256": "3420113c24e4e3e10c22b8e352c192a756faa8866d0312c71dbaa61e2aa58a7b",
+      "size": 2944
+    },
+    {
+      "path": "docker/postgres/init/003_proxy_gateway_runtime_registry_v01_8_7.sql",
+      "sha256": "f289d8fff4c57ae446540f61d51c110cc2791a76273bb7c77b94e3fa47b6c9d3",
+      "size": 1897
+    },
+    {
+      "path": "docker/postgres/scripts/pg01-pg-hba.example.conf",
+      "sha256": "2240fd6f56bd1ec930caa8254c577b9eea740324b50d7eb76533dfdf7725075b",
+      "size": 240
+    },
+    {
+      "path": "docker/postgres/scripts/prepare-pg01-database.sql.template",
+      "sha256": "d3e19129ba072de6cfdf17e9b4c532f9e474a1c6c7b2ad176ead7771380ce9e2",
+      "size": 450
+    },
+    {
+      "path": "docker/proxy/.env.proxy-pn01.example",
+      "sha256": "796e9721b5cdea74d923aa410dd9e99f16f184fc6e2bb7691f80fe6d56f60c9d",
+      "size": 594
+    },
+    {
+      "path": "docker/proxy/Dockerfile",
+      "sha256": "49964192ab0bc697b714fac04d4a6bddaef46e6d1f732b949baa3a286a81ba72",
+      "size": 549
+    },
+    {
+      "path": "docker/proxy/README.md",
+      "sha256": "49b0d1908a935b36abd3dd573944642695e8452ad337e3509a9b960d78b5c17f",
+      "size": 714
+    },
+    {
+      "path": "docker/proxy/certs/brokers/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "docker/proxy/certs/client/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "docker/proxy/config/proxy_config.pn01.mqtts.yaml",
+      "sha256": "fecece23ced987d3821c79adccf4e94bfec2dfce38809c5ce1ed679a397abd4e",
+      "size": 4259
+    },
+    {
+      "path": "docker/proxy/config/proxy_config.pn01.yaml",
+      "sha256": "2bb41236f078352c6304883dbc9bdca04f7a91bc5d79663803799d5ec9f8a2be",
+      "size": 4260
+    },
+    {
+      "path": "docker/proxy/docker-compose.dummy-worker.mqtts.yml",
+      "sha256": "7256b62be7167f3ca0468cfdb9ed4c5a9f40a5cb8f9f665da3e5e650e6adcdfe",
+      "size": 870
+    },
+    {
+      "path": "docker/proxy/docker-compose.dummy-worker.yml",
+      "sha256": "29649587c7c1a2d618c91698ae2189fa4b90520ad6b89e38eeb3c58c9a360b64",
+      "size": 709
+    },
+    {
+      "path": "docker/proxy/docker-compose.proxy-pn01.mqtts.yml",
+      "sha256": "a3def0fa1ab2ad3aa2693879c56fea122ad76e7aacdb931161970f37ec6ee93d",
+      "size": 1427
+    },
+    {
+      "path": "docker/proxy/docker-compose.proxy-pn01.yml",
+      "sha256": "d5439bc63391e6d2d8975067152efb6285186f5d2017e6d9fc9daf390d1e170a",
+      "size": 1343
+    },
+    {
+      "path": "docker/proxy/logs/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "docker/proxy/runtime/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "docker/proxy/scripts/check-proxy-config-container.sh",
+      "sha256": "55d6154f1327436765d873b462bfb5affa59e851870776262f11c79ebb28cadd",
+      "size": 340
+    },
+    {
+      "path": "docker/worker/.env.worker-test.example",
+      "sha256": "71d137c90992e25e99756a596bf9a7dde72e5149627967aae21aff1c6915b7b2",
+      "size": 445
+    },
+    {
+      "path": "docker/worker/Dockerfile",
+      "sha256": "6f5765cf2f5234757f3fcb66a0f11c495fa278ce8514ce186f1f1bbde1b49392",
+      "size": 553
+    },
+    {
+      "path": "docker/worker/README.md",
+      "sha256": "769fb25292e6ae0f8b8e4f24ada7519bf0dbf7e79acc1645fc54b25a850dcfc4",
+      "size": 580
+    },
+    {
+      "path": "docker/worker/docker-compose.worker-test.mqtts.yml",
+      "sha256": "b8d643c653395a48fefc6683363098d7077d6a12c3b832c50cce96335165d4f6",
+      "size": 991
+    },
+    {
+      "path": "docker/worker/docker-compose.worker-test.yml",
+      "sha256": "c06ac03d5c05cfca3b691e74b303bf8ec718be704563753f28ee46a9f5d06514",
+      "size": 825
+    },
+    {
+      "path": "documentation/README.md",
+      "sha256": "7d6e9a99163d4142982349517d85cf1a1a6c3b13761842d6b9b90a43e5c7dfd1",
+      "size": 702
+    },
+    {
+      "path": "documentation/architecture/PROXY_GATEWAY_ARCHITECTURE.md",
+      "sha256": "523f9ec7d19aa5a77b94b974fed09beb673aae2f27acc7ea94283fe885a03aef",
+      "size": 796
+    },
+    {
+      "path": "documentation/architecture/proxy_gateway_architecture.mmd",
+      "sha256": "862fda248712ea72b90eb974f0abfc4bbb093533133e85b002b1e8d1945517b8",
+      "size": 426
+    },
+    {
+      "path": "documentation/architecture/proxy_gateway_architecture.svg",
+      "sha256": "79a353e8f538d0b38b227b34e05bd4ee150624d3cf3e0d6ea779c29b6cb257bc",
+      "size": 2402
+    },
+    {
+      "path": "documentation/diagnostics/PACKAGE_DIAGNOSIS_V01_8_7.md",
+      "sha256": "2ad80a4f0671553aa2c46fec4a1a2df2f77683e324d61c7229a5ae47b9d14344",
+      "size": 806
+    },
+    {
+      "path": "documentation/directory_structure.md",
+      "sha256": "3d1354aad883564d20b6aeeb7520460edf7db9f08ef2e893ac259fe6b4ac7d7f",
+      "size": 915
+    },
+    {
+      "path": "documentation/github/GITHUB_RELEASE_PREPARATION.md",
+      "sha256": "e279d3eae433965d19e11a130ea44416437df514b03d50942487517cbb33b952",
+      "size": 1045
+    },
+    {
+      "path": "documentation/github/REPOSITORY_STRATEGY.md",
+      "sha256": "8b8d06515df5592c2f804ed1db8b19a4db1f02201a821f8b95488ed4345ab83c",
+      "size": 1035
+    },
+    {
+      "path": "documentation/hardening/PRODUCTION_READINESS_GAP_LIST.md",
+      "sha256": "3a438b521de68254033cb0fcd07f79aba3de50bf8df99e449bfc4bcfe1113341",
+      "size": 1340
+    },
+    {
+      "path": "documentation/hardening/QUICK_AND_DIRTY_HARDENING_PATCH_PLAN.md",
+      "sha256": "407e3b0ec037fc0d7537c44fad803679b73556446349d209a24d8fb81a6d5200",
+      "size": 1667
+    },
+    {
+      "path": "documentation/operations/AUTOMATED_TEST_ENGINE_V01_8_7.md",
+      "sha256": "12586a4709325e072aa23dd650a380b35d4b9bbd4d02c807c9a89e1514df43a2",
+      "size": 778
+    },
+    {
+      "path": "documentation/operations/INSTALLER_CHECK_SCRIPTS_V01_8_7.md",
+      "sha256": "bf9d3c1b28e8db7fc357bd53cec041753edd0124e1a8d9a621dd0fa05d897b51",
+      "size": 983
+    },
+    {
+      "path": "documentation/operations/PRODUCTION_INSTALLER_GUIDE_V01_8_7.md",
+      "sha256": "af7bcf6868a4d05a0f9f14aaad3ff370eccd848c7c8d79165d0de17d5e516034",
+      "size": 1926
+    },
+    {
+      "path": "documentation/release/PREPRODUCTION_STATUS_V01_8_7.md",
+      "sha256": "75d670a2c52c0499fba8c59e7f817bf3be1a91565fd4e353789dec509ffdbf53",
+      "size": 1230
+    },
+    {
+      "path": "documentation/release/RELEASE_NOTES_V01_8_7.md",
+      "sha256": "57061f2f548099826d27308f2b812de6a5e42ac5fbb3c991a6c6f23d8ea184ba",
+      "size": 1145
+    },
+    {
+      "path": "installers/check_mqtt_server.sh",
+      "sha256": "8de1191ac57a98f7b6ff1ffbca3366c31c441b9a7b03514820afbdeee19a05e9",
+      "size": 1746
+    },
+    {
+      "path": "installers/check_postgres_server.sh",
+      "sha256": "30c6e520eaf45eca4867a8311504afcbd5330a3943690b471448b54abb82f32b",
+      "size": 3721
+    },
+    {
+      "path": "installers/check_proxy_server.sh",
+      "sha256": "cab79ca78dfb108bdb300f46999da0b202c2ffd639dd946cb8680b3b05f6ccc1",
+      "size": 3199
+    },
+    {
+      "path": "installers/check_worker_test_system.sh",
+      "sha256": "cd9d201994352a8061aff9072a3a964812497f5d32f3011dd2520f9b66fd613f",
+      "size": 2460
+    },
+    {
+      "path": "installers/cleanup_docker_tests.sh",
+      "sha256": "44424acd62696b7ab2409878ba26f520e3dc1bb043ae4f10d07841cda49bd7bb",
+      "size": 2564
+    },
+    {
+      "path": "installers/common.sh",
+      "sha256": "54e2433c197af8bbf2fc9b68f535f84acdbd15f9e5ecb756b73b1a02842b5361",
+      "size": 18419
+    },
+    {
+      "path": "installers/create_production_master_passwords.sh",
+      "sha256": "c5b0873faed6cddd46b336f00f56d341b751ab9846ab38a43a43f56ff2d27b73",
+      "size": 3207
+    },
+    {
+      "path": "installers/fix_postgres_role_password_from_master.sh",
+      "sha256": "7b588b0508143e85b0a5535dab333c83e5de5184e03efd7e5a2cd5b81e4d59eb",
+      "size": 1485
+    },
+    {
+      "path": "installers/install_client_test_system.sh",
+      "sha256": "1dfbdd4ced380812fc224ffdd511b50c574fc8f26d047c8ac9b23c6d24668f21",
+      "size": 2761
+    },
+    {
+      "path": "installers/install_mqtt_server.sh",
+      "sha256": "a325dcad209aa2adc5a0d26a18059314a0ed5a8174911835cd968fbe181b872c",
+      "size": 2933
+    },
+    {
+      "path": "installers/install_postgres_server.sh",
+      "sha256": "97f1cd113e265a82375faeead868d1018bb621288f13c0a137a54358c53fda86",
+      "size": 3959
+    },
+    {
+      "path": "installers/install_proxy_server.sh",
+      "sha256": "109d7cba17ff810de40d5770b79eb2073e929c247d10a51b937bf10b579af7dd",
+      "size": 4284
+    },
+    {
+      "path": "installers/install_worker_test_system.sh",
+      "sha256": "4212636ee50c662b642683bbc2a2e3689cc25a171ec66ab881adbff03fa83d66",
+      "size": 2608
+    },
+    {
+      "path": "installers/run_live_e2e_test_engine.sh",
+      "sha256": "27aa515e9960707161fd71cfa960e9a6708ca6dc198292ff4957a481a1750707",
+      "size": 7396
+    },
+    {
+      "path": "installers/upgrade_master_file_to_current_release.sh",
+      "sha256": "b5e72261edb236c8c1c72ab9226a8c959f467d4d3fc6c87f861b82b6eef4dbe1",
+      "size": 1879
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/__init__.py",
+      "sha256": "bfc51ec77c8885430d0e462fdbe48e8ae217f4ba0fd2055a6178951f3c162bab",
+      "size": 67
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/acl.py",
+      "sha256": "e3c70021e19a1ea9bdc79faf4c85c51618b533ba69b6f559c15257a0583a4bd7",
+      "size": 3588
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/admin_cli.py",
+      "sha256": "10a51ac3dc33258c6df377a86f4813ed08c32444816745f8071487f4fae6dc0f",
+      "size": 7526
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/audit.py",
+      "sha256": "02e27d9b2c83116925012f73deef7837c00610e7425613984b68f05c10016c3e",
+      "size": 1432
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/authentication.py",
+      "sha256": "ae83a286ee10250eccf6259d0d70a47eb05a25b1d0e5bdb16459413d0a97a568",
+      "size": 7185
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/broker_cert_import.py",
+      "sha256": "d9d9c6b85dbaa5345556deda03f63641c9b33f911651c1c012c9d2c61a6fdb3e",
+      "size": 5872
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/config_loader.py",
+      "sha256": "aa4ecbd47e0d3f7243ae3b78793fb0dbb04b61fc2d7d128f52b2a6de52268e0f",
+      "size": 2777
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/dlq.py",
+      "sha256": "b8e0e327e7cfd18e9d4f002d0f4032a6aff9c7aa3f7a573220e3145a7a82bdb3",
+      "size": 1466
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/envelope.py",
+      "sha256": "25cbeac7af6701002d167344076e273caddaa45a6af5ef7e3f016f78d69a22e4",
+      "size": 5615
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/identity.py",
+      "sha256": "c52b0b9b1ac22fe65d18ae64e79f1c586c86923ae031583fc3030c317bb00907",
+      "size": 3422
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/ldap_auth.py",
+      "sha256": "30e8eb74e85e64a77e7d5ab697a762328217808bfebcf9e6c1fb9a7662e9412d",
+      "size": 5623
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/limits.py",
+      "sha256": "ebb322c77a482a0783aaa98c30fb9d92620e65f996eb10bce012cf1af27e971a",
+      "size": 4477
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/logging_setup.py",
+      "sha256": "33cfe408d07490e280ffa30475134e329c021cba0e2c7484b6cd63b6d8d213fe",
+      "size": 454
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/main.py",
+      "sha256": "14a1b63ad6a4183b6f2cd4857d8c4032a73f5eef98388290ad2deedacf789721",
+      "size": 8787
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/mqtt_bridge.py",
+      "sha256": "195099e3ff62392b3c7ffb9117b96e12509cb75afcd940c8ac1e866a9107c19b",
+      "size": 13506
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/mqtt_tls.py",
+      "sha256": "13fbc107374e41ae7e1361088a5abbc4ec4f2998ae34842544d4b2d3bf0cf7ad",
+      "size": 12663
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/pending_requests.py",
+      "sha256": "72985135f37a88e88530d150d796276c104d87a83e75528b7e61458165fbc431",
+      "size": 8590
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/postgres_client.py",
+      "sha256": "2379344ab007c0e746f609f69233f1f1f89e05e8ba002cb84645834f18c31d1e",
+      "size": 14582
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/registry.py",
+      "sha256": "52ae43e70b71513784bacee0ccf208accf2958687abb733af8b3b568b53a5608",
+      "size": 3218
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/registry_management.py",
+      "sha256": "2ea411f74445ebc90b40fe9d34e47a90676997cba6024a8e9312c7d820bb6a1f",
+      "size": 9070
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/routing.py",
+      "sha256": "6fe0a7eb233f6ef10cab41f29c970586586192d53789d4e9ab6a8feb1d3dd5e5",
+      "size": 4264
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/runtime_state.py",
+      "sha256": "fbd45f8b701409f8e5c6e5e5527a692797747f757535b0bcac8bfd46de1d2718",
+      "size": 3653
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/topic_policy.py",
+      "sha256": "dfa4738e7a9972ca77c0cc6a2e1dfa46bc05192107fb89bf9e07bb7d8bcd7200",
+      "size": 4102
+    },
+    {
+      "path": "product_proxy/src/product_proxy_gateway/websocket_gateway.py",
+      "sha256": "814f91f5d3d68beb2f01c042bfe58c3a71a653f6921cf6e347a7b12034734303",
+      "size": 26672
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "f456622c4363a3ee8be2dfa3e9b212f2e1d535170a646f3832f5ec6e10997525",
+      "size": 465
+    },
+    {
+      "path": "reports/acceptance/V01_8_7_PREPRODUCTION_ACCEPTANCE_REPORT.md",
+      "sha256": "4afda991f32eddffc8a040ab9d0535817ee7ee3c8658abebf699d98fc45abdd9",
+      "size": 525
+    },
+    {
+      "path": "reports/diagnostics/V01_8_7_PACKAGE_DIAGNOSIS.md",
+      "sha256": "82ef40dee1131020fd6113e492be8827715501cf68508af728c510b156483534",
+      "size": 369
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "b09f056741a6110156aa165a3238b836982542e3300c2ecfa4fef5ccc4db7db9",
+      "size": 98
+    },
+    {
+      "path": "scripts/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "scripts/check_mqtt_server.sh",
+      "sha256": "c42c0c4e2bec6628eb9869e3ffdfe7ef6c3a8890f47da8fc8523455b264a0099",
+      "size": 158
+    },
+    {
+      "path": "scripts/check_postgres_server.sh",
+      "sha256": "39fd227c28157734c79971963089eb91fe01d2879c47824e6797ca6046ae4fbf",
+      "size": 162
+    },
+    {
+      "path": "scripts/check_proxy_server.sh",
+      "sha256": "d1174489b270d132368a65398470fe5c99643d719021caab5a61def01879409c",
+      "size": 159
+    },
+    {
+      "path": "scripts/check_worker_test_system.sh",
+      "sha256": "56054998078490d9ea27c8dd311ae3258da59924b05e922c1d728b9bf72b67cf",
+      "size": 165
+    },
+    {
+      "path": "scripts/cleanup_runtime_proxy_docker.sh",
+      "sha256": "2ce371fb4226d353f5359f57c101900eb528aa43d51ab833c69069496eed62f8",
+      "size": 161
+    },
+    {
+      "path": "scripts/create_password_hash.py",
+      "sha256": "251266951bc3fe58ad9613e2bae9e6dff85a4147cc6d73d2aa9debc87cedb7a0",
+      "size": 1055
+    },
+    {
+      "path": "scripts/create_production_master_passwords.sh",
+      "sha256": "576435b4e605667fc7ac1f689544604ececd021e450ba1e1e5acbc4e58aa226f",
+      "size": 175
+    },
+    {
+      "path": "scripts/dummy_worker.py",
+      "sha256": "f7f09797498f24a1781ded56be571b2713230b5fd12c37e79ff47d36432bed76",
+      "size": 10089
+    },
+    {
+      "path": "scripts/fix_postgres_role_password_from_master.sh",
+      "sha256": "a67cc963b212c794563cc14ca82f3f3c93f378f216e6a83ae2e7b67ebbf19ea6",
+      "size": 179
+    },
+    {
+      "path": "scripts/import_broker_cert.py",
+      "sha256": "ef50757b0f418a5d3ca96e310d1d15ac1c9f3b6ef5912fa608387b2aa04ecb5c",
+      "size": 314
+    },
+    {
+      "path": "scripts/import_broker_certificate.py",
+      "sha256": "6946d859df5258fe8bcac6d46b5431b3bf4c989007fdbb05fd5064ac23ba4e8d",
+      "size": 4220
+    },
+    {
+      "path": "scripts/make_set_user_password_sql.py",
+      "sha256": "81aa6e54f9bc8b07819272ca642557759476f453a9f3ded02c15d8356af631ad",
+      "size": 1598
+    },
+    {
+      "path": "scripts/proxy_admin_cli.py",
+      "sha256": "5b2b8e08f2dec71aff3102ba29d9f4b6f7802aa145ef0f48de8ebfd0bbae1b03",
+      "size": 363
+    },
+    {
+      "path": "scripts/run_live_e2e_test_engine.sh",
+      "sha256": "54521a9f52bd7d6df0d13017153e329f397bfe1581bd2471524404dd36fccdfb",
+      "size": 165
+    },
+    {
+      "path": "scripts/run_proxy_dev.sh",
+      "sha256": "f9293064ad0efa4ee8753cb8715a85ce156f66bbcc9babc2c48f856548ea684b",
+      "size": 262
+    },
+    {
+      "path": "scripts/run_runtime_smoke.py",
+      "sha256": "fc415dca19702431e396e3000984d812980f9915ec01c0548475c4b5d56d2954",
+      "size": 2979
+    },
+    {
+      "path": "scripts/runtime_integration_smoke_test.py",
+      "sha256": "612f7b0b864067505145c4a3399c0806a7f549ba39696092b6801aca7a605462",
+      "size": 5750
+    },
+    {
+      "path": "scripts/test_proxy_presence_loopback.py",
+      "sha256": "ab0d100d35fa125829ce59b97f5fa29c86a9ba21b22160be3bb83720019507da",
+      "size": 7122
+    },
+    {
+      "path": "scripts/test_proxy_websocket_client.py",
+      "sha256": "d521190c37cf888283801124fffadd95d903f92f325678c229633a3e907b9ce1",
+      "size": 5240
+    },
+    {
+      "path": "scripts/upgrade_master_file_to_current_release.sh",
+      "sha256": "b5e72261edb236c8c1c72ab9226a8c959f467d4d3fc6c87f861b82b6eef4dbe1",
+      "size": 1879
+    },
+    {
+      "path": "tests/test_acl.py",
+      "sha256": "4f9047cf5b00324135080bd5c14588a93895d37c7566d115206bcc30e3211342",
+      "size": 1839
+    },
+    {
+      "path": "tests/test_admin_cli_and_cert_import_v01_4.py",
+      "sha256": "f90a6cee498c522d6bf1945a13ee6f0ef565e35751ed4f709d2b376476836dd1",
+      "size": 1423
+    },
+    {
+      "path": "tests/test_authentication.py",
+      "sha256": "331ef3da0c2d8f24a40222ef76a5725577b2d58316bb5e57d3eb632e80fd5ff8",
+      "size": 5684
+    },
+    {
+      "path": "tests/test_config_loader.py",
+      "sha256": "836a1657d77212371b29971d72e76799bb034c36ab661aa596d4dddeab8b59f2",
+      "size": 488
+    },
+    {
+      "path": "tests/test_dlq_and_limits.py",
+      "sha256": "fd4eec8a0d6957ba914b9d7330491bb87b726d298d2337fcf1fb6a7959f83dbe",
+      "size": 1503
+    },
+    {
+      "path": "tests/test_envelope.py",
+      "sha256": "91dc8c2c301fd6d9ff67b7fc53018242de16ebc4b4bb5c1505262f499c47ec10",
+      "size": 1111
+    },
+    {
+      "path": "tests/test_identity_credentials.py",
+      "sha256": "e65a970bb34af1306bcc1065f1f80ec81574c848303e0b710c76b26c1917f49e",
+      "size": 537
+    },
+    {
+      "path": "tests/test_ldap_auth.py",
+      "sha256": "cb71f7ce7da945d5243047bd12cc4da580615ebee05cb7a5de0d986d621d9d10",
+      "size": 2077
+    },
+    {
+      "path": "tests/test_mqtt_tls.py",
+      "sha256": "cf66521f5369888e65df0592953dc135e7f4b4ea6347587b295e73630d7aa39e",
+      "size": 3692
+    },
+    {
+      "path": "tests/test_proxy_runtime_completion_v01_4.py",
+      "sha256": "71683f61d83a27b3b04700347e96272c09d1be663804ae9057f5759d20a3d8a0",
+      "size": 7657
+    },
+    {
+      "path": "tests/test_proxy_runtime_v01_4.py",
+      "sha256": "1417690f0966e61fd0391c2a1269dd7adf6d6d45b087c064f93959d291710901",
+      "size": 7198
+    },
+    {
+      "path": "tests/test_routing.py",
+      "sha256": "ac0b3864f4a555174e3dda956e874c89620b9ba5873f9083e810c933797c9cb7",
+      "size": 1179
+    },
+    {
+      "path": "tests/test_runtime_smoke_script.py",
+      "sha256": "be39224ea8a191a9e8d83dac91db14bd23cd0145124ed6fc34dc0f40f9f11f4b",
+      "size": 357
+    },
+    {
+      "path": "tests/test_topic_policy.py",
+      "sha256": "b5432cdea00e47edb47bde7d86400a4ce1a79d6242aba576012d3c76fdc56017",
+      "size": 822
+    },
+    {
+      "path": "tests/test_v01_5_deployment_artifacts.py",
+      "sha256": "37ca1e52c4000a886c45ca7249647df81f23f0c0c27bca42f8ba8e67bbcb010e",
+      "size": 1655
+    },
+    {
+      "path": "tests/test_v01_7_mqtts_hardening.py",
+      "sha256": "12a09c0dfd5d43854e6a9591aace8259fbd43fb40066e9c71829722db116b7e7",
+      "size": 3079
+    },
+    {
+      "path": "tests/test_v01_7_mqtts_hardening_artifacts.py",
+      "sha256": "779d32c2c7c226ba102f6ff0f8e67930c8f17f9f2d663ad7b82bb1f29650578b",
+      "size": 1871
+    },
+    {
+      "path": "tests/test_v01_7_preproduction_artifacts.py",
+      "sha256": "adf5a4207c54b4935d8fde8403d888a5f8354e211a8924a125326365974413be",
+      "size": 3512
+    },
+    {
+      "path": "tests/test_v01_8_7_installer_hardening.py",
+      "sha256": "9ce1b2b11859ea4f114837f19dab9e1ea9df94a754912810ec75f405c39ccd87",
+      "size": 6678
+    },
+    {
+      "path": "tests/test_v01_8_7_registry_sessions_delivery.py",
+      "sha256": "279d099a9c639eddaa2bf8eedc788342edda7b553dbb816770296dc1277cb1b1",
+      "size": 11327
+    },
+    {
+      "path": "tests/test_websocket_frames.py",
+      "sha256": "27928d8a4c73574e16978ada16fd77ee7db59763b204aeafb587e5e7348607b6",
+      "size": 470
+    },
+    {
+      "path": "tests/test_websocket_runtime_v01_4.py",
+      "sha256": "73641219f85a05cad5dbb3f693eeae1ad3b77b33753d4a5bbd84852a9392c91f",
+      "size": 1617
+    },
+    {
+      "path": "tools/README.md",
+      "sha256": "2475b1b8089494bbdb2655f11873cf832f8547138306c1263dc8e279c5c6a59c",
+      "size": 106
+    },
+    {
+      "path": "tools/purge_pycache.sh",
+      "sha256": "44ba48db2bbeb496a8cff4dab392fab1bd50b27bf4a940574fe13b154c560253",
+      "size": 266
+    },
+    {
+      "path": "tools/tree_finder.py",
+      "sha256": "21037abf3bbbe0409502fc2d49237089aab7303d822043ca643105e826fa675b",
+      "size": 1029
+    }
+  ],
+  "license": "GPL-3.0-or-later OR Commercial License",
+  "package": "product_proxy_gateway_v01_8_7",
+  "private_history_in_zip_but_gitignored": true,
+  "public_file_count": 213,
+  "status": "pre-production ready; controlled production test ready; not final unattended production-ready",
+  "version": "v01.8.7"
+}

@@ -1,0 +1,47 @@
+contract:
+  contract_id: P06
+  name: PROXY_V31_WORKER_INTEGRATION_CONTRACT_V1
+  version: 1
+  status: active
+  product: product_proxy_gateway_v01_4
+  role: Defines how v31 workers can be connected to the proxy without turning the proxy into a master.
+  reference_documentation:
+    - docs/V31_Worker_Interface_Abgleich_And_Patch_Guide.md
+
+assumptions:
+  - Worker remains local runtime truth.
+  - Worker communicates over MQTT broker.
+  - Proxy validates and routes payload envelopes.
+  - v31 Runtime core should not be patched if a Worker Gateway adapter is sufficient.
+
+required_worker_topics:
+  inbound_command: worker/{worker_id}/command/{domain}
+  inbound_snapshot_request: worker/{worker_id}/command/snapshot
+  outbound_event: worker/{worker_id}/event/{domain}
+  outbound_reply: worker/{worker_id}/reply/{client_id}
+  outbound_snapshot: worker/{worker_id}/snapshot/{domain}
+  outbound_presence: worker/{worker_id}/presence
+
+required_envelope:
+  envelope_version: proxy-envelope-v1
+  required_fields:
+    - envelope_version
+    - envelope_id
+    - kind
+    - domain
+    - created_at
+    - source
+    - target
+    - request_id
+    - correlation_id
+    - payload
+
+v31_patch_policy:
+  required_for_v01_4: false
+  preferred_if_worker_already_supports_mqtt_gateway_topics: no_patch
+  otherwise: add_adapter_layer_or_topic_mapping
+  forbidden:
+    - bypass_worker_single_writer
+    - direct_hot_state_write_from_proxy
+    - direct_config_activation_from_proxy
+    - proxy_side_runtime_truth

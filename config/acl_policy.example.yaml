@@ -1,0 +1,60 @@
+acl_policy:
+  policy_id: proxy_acl_policy_v01
+  default_effect: deny
+  rules:
+    - rule_id: deny_all_raw_control_for_non_admin
+      enabled: true
+      priority: 10
+      effect: deny
+      subject_kind: "*"
+      subject_ref: "*"
+      actions:
+        - publish
+      topic_filters:
+        - master/+/+
+      roles:
+        - operator
+        - engineer
+
+    - rule_id: allow_engineers_worker_read
+      enabled: true
+      priority: 100
+      effect: allow
+      subject_kind: user
+      subject_ref: "*"
+      roles:
+        - engineer
+        - operator
+      actions:
+        - subscribe
+      topic_filters:
+        - worker/+/event/+
+        - worker/+/reply/+
+        - worker/+/presence
+        - worker/+/snapshot/+
+
+    - rule_id: allow_engineers_worker_commands
+      enabled: true
+      priority: 110
+      effect: allow
+      subject_kind: user
+      subject_ref: "*"
+      roles:
+        - engineer
+      actions:
+        - publish
+      topic_filters:
+        - worker/+/command/+
+
+    - rule_id: allow_admin_all
+      enabled: true
+      priority: 900
+      effect: allow
+      subject_kind: user
+      subject_ref: "*"
+      roles:
+        - admin
+      actions:
+        - "*"
+      topic_filters:
+        - "#"

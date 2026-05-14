@@ -1,0 +1,55 @@
+contract:
+  contract_id: P02
+  name: PROXY_IDENTITY_ACL_CONTRACT_V1
+  version: 2
+  role: Defines reusable identity and ACL behavior for proxy-first deployment.
+
+  identity:
+    mode: postgres_credentials_primary_ldap_optional
+    primary_credential_provider: postgres_local
+    active_modes:
+      - postgres_password
+      - session_token
+      - local_dev
+      - ldap_password_optional
+    future_modes:
+      - oidc
+      - oauth2_token_introspection
+      - mtls_service_identity
+    token_revocation:
+      local_sessions: revoked_at plus session_version
+      future_external_tokens: introspection_or_short_lived_access_tokens
+
+  postgres_credentials:
+    enabled_by_default: true
+    storage: password_hash_only
+    plain_password_storage_allowed: false
+    algorithm: pbkdf2-sha256-v1
+    session_created_after_password_login: true
+
+  ldap:
+    enabled_by_default: false
+    purpose: optional_credential_verification_and_directory_attributes
+    role_mapping: ldap_groups_to_proxy_roles
+    acl_truth: postgres
+    password_storage_allowed: false
+
+  acl:
+    default_effect: deny
+    deny_overrides_allow: true
+    canonical_store: postgres
+    actions:
+      - publish
+      - subscribe
+      - connect
+      - admin
+    subject_kinds:
+      - user
+      - service
+      - client
+      - proxy
+      - worker
+      - master
+
+  reuse_rule:
+    - Identity and ACL modules must be reusable by future master instances.

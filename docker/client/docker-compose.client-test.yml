@@ -1,0 +1,35 @@
+services:
+  client-test:
+    build:
+      context: ../..
+      dockerfile: docker/client/Dockerfile
+    image: ${TEST_CLIENT_IMAGE:-product-proxy-test-client:v01.8.7}
+    container_name: ${TEST_CLIENT_CONTAINER_NAME:-product-proxy-test-client}
+    restart: "no"
+    environment:
+      TZ: ${TZ:-Europe/Berlin}
+    command:
+      - python
+      - scripts/test_proxy_websocket_client.py
+      - --url
+      - ${TEST_PROXY_WS_URL:-ws://192.168.0.26:8765}
+      - --client-id
+      - ${TEST_CLIENT_ID:-engineering_client}
+      - --worker-id
+      - ${TEST_CLIENT_WORKER_ID:-worker_fn_01}
+      - --domain
+      - ${TEST_CLIENT_DOMAIN:-runtime}
+      - --auth-method
+      - ${TEST_CLIENT_AUTH_METHOD:-postgres_password}
+      - --username
+      - ${TEST_CLIENT_USERNAME:-admin}
+      - --password
+      - ${TEST_CLIENT_PASSWORD:-test-prodiction}
+      - --dev-token
+      - ${TEST_CLIENT_DEV_TOKEN:-dev-engineering-token-change-me}
+      - --session-token
+      - ${TEST_CLIENT_SESSION_TOKEN:-}
+      - --timeout
+      - ${TEST_CLIENT_TIMEOUT:-30}
+      - --command-value
+      - ${TEST_CLIENT_COMMAND_VALUE:-proxy-gateway-v01.8.7-live-test}

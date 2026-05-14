@@ -1,0 +1,52 @@
+contract:
+  contract_id: P12
+  name: PROXY_V31_WORKER_PATCH_GUIDE_CONTRACT_V1
+  version: 1
+  status: active
+  product: product_proxy_gateway_v01_4
+  introduced_in: v01.4
+  scope:
+    - v31 Worker interface compatibility
+    - MQTT topic and envelope mapping
+    - minimal adapter-first patch procedure
+
+compatibility_target:
+  communication_path: Client <-> WebSocket <-> Proxy <-> MQTT Broker <-> Worker
+  inbound_command_topic: worker/{worker_id}/command/{domain}
+  inbound_snapshot_request_topic: worker/{worker_id}/command/snapshot
+  outbound_event_topic: worker/{worker_id}/event/{domain}
+  outbound_reply_topic: worker/{worker_id}/reply/{client_id}
+  outbound_snapshot_topic: worker/{worker_id}/snapshot/{domain}
+  outbound_presence_topic: worker/{worker_id}/presence
+  payload: proxy-envelope-v1 JSON
+
+patch_principles:
+  - Prefer topic mapping first.
+  - Prefer a thin Worker MQTT adapter if topic mapping is not enough.
+  - Do not bypass the v31 Runtime single-writer / command gateway.
+  - Do not introduce config activation through the proxy.
+  - Do not add user/session/ACL logic to the Worker.
+  - Keep the v31 Contract Registry and Runtime mapping untouched unless strictly required.
+  - Worker events remain factual events; proxy routing reduces traffic but does not change event truth.
+
+minimum_worker_config:
+  proxy_gateway_binding:
+    enabled: false
+    worker_id: worker_fn_01
+    envelope_version: proxy-envelope-v1
+    topics:
+      command_subscribe: worker/{worker_id}/command/+
+      snapshot_request_subscribe: worker/{worker_id}/command/snapshot
+      event_publish: worker/{worker_id}/event/{domain}
+      reply_publish: worker/{worker_id}/reply/{client_id}
+      snapshot_publish: worker/{worker_id}/snapshot/{domain}
+      presence_publish: worker/{worker_id}/presence
+
+acceptance_criteria:
+  - Worker accepts a command envelope on worker/{worker_id}/command/runtime.
+  - Worker accepts a snapshot command envelope on worker/{worker_id}/command/snapshot.
+  - Worker emits a reply envelope to worker/{worker_id}/reply/{client_id}.
+  - Worker emits runtime events to worker/{worker_id}/event/runtime.
+  - Worker emits presence to worker/{worker_id}/presence.
+  - Proxy v01.4 routes Worker events to subscribed authenticated clients.
+  - request_id and correlation_id are preserved in replies.
